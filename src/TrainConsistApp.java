@@ -1,17 +1,17 @@
 /**
  * -------------------------------------------------------
  * Train Consist Management App
- * Use Case 4: Maintain Ordered Bogie IDs (LinkedList)
+ * Use Case 5: Preserve Insertion Order (LinkedHashSet)
  *
- * This program demonstrates how LinkedList maintains
- * order and allows efficient insertion and deletion.
+ * This program demonstrates how LinkedHashSet maintains
+ * insertion order while preventing duplicate bogies.
  *
  * @author Kishore
- * @version 4.0
+ * @version 5.0
  * -------------------------------------------------------
  */
 
-import java.util.LinkedList;
+import java.util.LinkedHashSet;
 
 public class TrainConsistApp {
 
@@ -21,36 +21,25 @@ public class TrainConsistApp {
         System.out.println("   TRAIN CONSIST MANAGEMENT APP");
         System.out.println("======================================");
 
-        // Create LinkedList for train consist
-        LinkedList<String> trainConsist = new LinkedList<>();
+        // Create LinkedHashSet for train formation
+        LinkedHashSet<String> trainFormation = new LinkedHashSet<>();
 
-        // Add bogies (initial formation)
-        trainConsist.add("Engine");
-        trainConsist.add("Sleeper");
-        trainConsist.add("AC");
-        trainConsist.add("Cargo");
-        trainConsist.add("Guard");
+        // Add bogies
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
 
-        System.out.println("\nInitial Train Consist:");
-        System.out.println(trainConsist);
+        // Attempt to add duplicate
+        trainFormation.add("Sleeper"); // duplicate
 
-        // Insert Pantry Car at position 2
-        trainConsist.add(2, "Pantry Car");
+        // Display final formation
+        System.out.println("\nTrain Formation (Insertion Order Maintained):");
+        System.out.println(trainFormation);
 
-        System.out.println("\nAfter inserting Pantry Car:");
-        System.out.println(trainConsist);
-
-        // Remove first and last bogie
-        trainConsist.removeFirst();
-        trainConsist.removeLast();
-
-        System.out.println("\nAfter removing first and last bogie:");
-        System.out.println(trainConsist);
-
-        System.out.println("\nFinal Ordered Train Consist:");
-        System.out.println(trainConsist);
+        System.out.println("\nTotal Unique Bogies: " + trainFormation.size());
 
         System.out.println("--------------------------------------");
-        System.out.println("LinkedList operations completed.");
+        System.out.println("Duplicates ignored, order preserved.");
     }
 }
