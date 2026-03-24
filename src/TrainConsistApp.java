@@ -1,17 +1,18 @@
 /**
  * -------------------------------------------------------
  * Train Consist Management App
- * Use Case 5: Preserve Insertion Order (LinkedHashSet)
+ * Use Case 6: Map Bogie to Capacity (HashMap)
  *
- * This program demonstrates how LinkedHashSet maintains
- * insertion order while preventing duplicate bogies.
+ * This program demonstrates mapping of bogies to their
+ * seating/load capacity using HashMap.
  *
  * @author Kishore
- * @version 5.0
+ * @version 6.0
  * -------------------------------------------------------
  */
 
-import java.util.LinkedHashSet;
+import java.util.HashMap;
+import java.util.Map;
 
 public class TrainConsistApp {
 
@@ -21,25 +22,24 @@ public class TrainConsistApp {
         System.out.println("   TRAIN CONSIST MANAGEMENT APP");
         System.out.println("======================================");
 
-        // Create LinkedHashSet for train formation
-        LinkedHashSet<String> trainFormation = new LinkedHashSet<>();
+        // Create HashMap for bogie-capacity mapping
+        Map<String, Integer> bogieMap = new HashMap<>();
 
-        // Add bogies
-        trainFormation.add("Engine");
-        trainFormation.add("Sleeper");
-        trainFormation.add("Cargo");
-        trainFormation.add("Guard");
+        // Add bogie capacity details
+        bogieMap.put("Sleeper", 72);
+        bogieMap.put("AC Chair", 60);
+        bogieMap.put("First Class", 40);
 
-        // Attempt to add duplicate
-        trainFormation.add("Sleeper"); // duplicate
+        // Display bogie capacities
+        System.out.println("\nBogie Capacity Mapping:");
 
-        // Display final formation
-        System.out.println("\nTrain Formation (Insertion Order Maintained):");
-        System.out.println(trainFormation);
+        for (Map.Entry<String, Integer> entry : bogieMap.entrySet()) {
+            System.out.println(entry.getKey() + " → " + entry.getValue());
+        }
 
-        System.out.println("\nTotal Unique Bogies: " + trainFormation.size());
+        System.out.println("\nTotal Bogies: " + bogieMap.size());
 
         System.out.println("--------------------------------------");
-        System.out.println("Duplicates ignored, order preserved.");
+        System.out.println("Mapping completed successfully.");
     }
 }
