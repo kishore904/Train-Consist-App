@@ -1,15 +1,36 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+/**
+ * -------------------------------------------------------
+ * Train Consist Management App
+ * Use Case 1: Initialize Train and Display Consist Summary
+ *
+ * This program initializes an empty train consist using
+ * ArrayList and displays the initial bogie count.
+ *
+ * @author Kishore
+ * @version 1.0
+ * -------------------------------------------------------
+ */
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+import java.util.ArrayList;
+import java.util.List;
+
+public class TrainConsistApp {
+
+    public static void main(String[] args) {
+
+        // Welcome message
+        System.out.println("======================================");
+        System.out.println("   TRAIN CONSIST MANAGEMENT APP");
+        System.out.println("======================================");
+
+        // Initialize train consist (empty list)
+        List<String> trainConsist = new ArrayList<>();
+
+        // Display initial state
+        System.out.println("Train consist initialized successfully.");
+        System.out.println("Initial bogie count: " + trainConsist.size());
+
+        System.out.println("--------------------------------------");
+        System.out.println("System ready to add bogies...");
     }
 }
