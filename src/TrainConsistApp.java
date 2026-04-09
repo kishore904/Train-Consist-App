@@ -1,19 +1,8 @@
-/**
- * -------------------------------------------------------
- * Train Consist Management App
- * Use Case 7: Sort Bogies by Capacity (Comparator)
- *
- * This program demonstrates sorting of bogie objects
- * based on seating capacity using Comparator.
- *
- * @author Kishore
- * @version 7.0
- * -------------------------------------------------------
- */
+
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 // -------------------------------------------------------
 // Bogie Class
@@ -44,28 +33,30 @@ public class TrainConsistApp {
         System.out.println("   TRAIN CONSIST MANAGEMENT APP");
         System.out.println("======================================");
 
-        // Create list of bogies
+        // Create bogie list
         List<Bogie> bogies = new ArrayList<>();
 
-        // Add bogies
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 56));
         bogies.add(new Bogie("First Class", 40));
+        bogies.add(new Bogie("Luxury Coach", 80));
 
-        System.out.println("\nBefore Sorting:");
+        System.out.println("\nAll Bogies:");
         for (Bogie b : bogies) {
             b.display();
         }
 
-        // Sort using Comparator (ascending order)
-        bogies.sort(Comparator.comparingInt(b -> b.capacity));
+        // Apply Stream filter (capacity > 60)
+        List<Bogie> filteredBogies = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
 
-        System.out.println("\nAfter Sorting (By Capacity):");
-        for (Bogie b : bogies) {
+        System.out.println("\nFiltered Bogies (Capacity > 60):");
+        for (Bogie b : filteredBogies) {
             b.display();
         }
 
         System.out.println("--------------------------------------");
-        System.out.println("Sorting completed successfully.");
+        System.out.println("Stream filtering completed.");
     }
 }
