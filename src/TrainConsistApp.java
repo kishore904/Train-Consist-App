@@ -1,7 +1,8 @@
 
 
-import java.util.ArrayList;
-import java.util.List;
+
+
+import java.util.*;
 import java.util.stream.Collectors;
 
 // -------------------------------------------------------
@@ -38,25 +39,32 @@ public class TrainConsistApp {
 
         bogies.add(new Bogie("Sleeper", 72));
         bogies.add(new Bogie("AC Chair", 56));
+        bogies.add(new Bogie("Sleeper", 70));
         bogies.add(new Bogie("First Class", 40));
-        bogies.add(new Bogie("Luxury Coach", 80));
+        bogies.add(new Bogie("AC Chair", 60));
 
         System.out.println("\nAll Bogies:");
         for (Bogie b : bogies) {
             b.display();
         }
 
-        // Apply Stream filter (capacity > 60)
-        List<Bogie> filteredBogies = bogies.stream()
-                .filter(b -> b.capacity > 60)
-                .collect(Collectors.toList());
+        // Group bogies by type (name)
+        Map<String, List<Bogie>> groupedBogies = bogies.stream()
+                .collect(Collectors.groupingBy(b -> b.name));
 
-        System.out.println("\nFiltered Bogies (Capacity > 60):");
-        for (Bogie b : filteredBogies) {
-            b.display();
+        // Display grouped result
+        System.out.println("\nGrouped Bogies:");
+
+        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
+
+            System.out.println("\n" + entry.getKey() + ":");
+
+            for (Bogie b : entry.getValue()) {
+                b.display();
+            }
         }
 
         System.out.println("--------------------------------------");
-        System.out.println("Stream filtering completed.");
+        System.out.println("Grouping completed successfully.");
     }
 }
