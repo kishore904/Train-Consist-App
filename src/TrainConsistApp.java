@@ -1,19 +1,41 @@
 /**
  * -------------------------------------------------------
  * Train Consist Management App
- * Use Case 6: Map Bogie to Capacity (HashMap)
+ * Use Case 7: Sort Bogies by Capacity (Comparator)
  *
- * This program demonstrates mapping of bogies to their
- * seating/load capacity using HashMap.
+ * This program demonstrates sorting of bogie objects
+ * based on seating capacity using Comparator.
  *
  * @author Kishore
- * @version 6.0
+ * @version 7.0
  * -------------------------------------------------------
  */
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 
+// -------------------------------------------------------
+// Bogie Class
+// -------------------------------------------------------
+class Bogie {
+
+    String name;
+    int capacity;
+
+    public Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
+    }
+
+    public void display() {
+        System.out.println(name + " → Capacity: " + capacity);
+    }
+}
+
+// -------------------------------------------------------
+// Main Class
+// -------------------------------------------------------
 public class TrainConsistApp {
 
     public static void main(String[] args) {
@@ -22,24 +44,28 @@ public class TrainConsistApp {
         System.out.println("   TRAIN CONSIST MANAGEMENT APP");
         System.out.println("======================================");
 
-        // Create HashMap for bogie-capacity mapping
-        Map<String, Integer> bogieMap = new HashMap<>();
+        // Create list of bogies
+        List<Bogie> bogies = new ArrayList<>();
 
-        // Add bogie capacity details
-        bogieMap.put("Sleeper", 72);
-        bogieMap.put("AC Chair", 60);
-        bogieMap.put("First Class", 40);
+        // Add bogies
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 56));
+        bogies.add(new Bogie("First Class", 40));
 
-        // Display bogie capacities
-        System.out.println("\nBogie Capacity Mapping:");
-
-        for (Map.Entry<String, Integer> entry : bogieMap.entrySet()) {
-            System.out.println(entry.getKey() + " → " + entry.getValue());
+        System.out.println("\nBefore Sorting:");
+        for (Bogie b : bogies) {
+            b.display();
         }
 
-        System.out.println("\nTotal Bogies: " + bogieMap.size());
+        // Sort using Comparator (ascending order)
+        bogies.sort(Comparator.comparingInt(b -> b.capacity));
+
+        System.out.println("\nAfter Sorting (By Capacity):");
+        for (Bogie b : bogies) {
+            b.display();
+        }
 
         System.out.println("--------------------------------------");
-        System.out.println("Mapping completed successfully.");
+        System.out.println("Sorting completed successfully.");
     }
 }
