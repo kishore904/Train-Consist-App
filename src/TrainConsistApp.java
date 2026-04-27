@@ -1,44 +1,59 @@
 import java.util.*;
+import java.util.stream.Collectors;
 
+// ---------------- Bogie Class ----------------
+class Bogie {
+    String name;
+    int capacity;
+
+    public Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    @Override
+    public String toString() {
+        return name + " -> Capacity: " + capacity;
+    }
+}
+
+// ---------------- Main Class ----------------
 public class TrainConsistApp {
 
     public static void main(String[] args) {
 
-        System.out.println("=================================");
-        System.out.println(" TRAIN CONSIST MANAGEMENT APP ");
-        System.out.println("=================================");
+        System.out.println("===== TRAIN CONSIST MANAGEMENT APP (UC9) =====");
 
-        List<PassengerBogie> bogies = new ArrayList<>();
+        List<Bogie> bogies = new ArrayList<>();
 
-        // 🔹 Add bogies
-        bogies.add(new PassengerBogie("Sleeper", 72));
-        bogies.add(new PassengerBogie("AC Chair", 56));
-        bogies.add(new PassengerBogie("First Class", 24));
+        // Add bogies (duplicates for grouping demo)
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 56));
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("First Class", 24));
+        bogies.add(new Bogie("AC Chair", 56));
 
-        // 🔹 Before Sorting
-        System.out.println("\nBefore Sorting:");
-        for (PassengerBogie b : bogies) {
-            System.out.println(b);
-        }
+        // 🔹 Grouping
+        Map<String, List<Bogie>> grouped =
+                bogies.stream()
+                        .collect(Collectors.groupingBy(Bogie::getName));
 
-        // 🔹 Sorting (UC7)
-        bogies.sort(Comparator.comparingInt(PassengerBogie::getCapacity));
+        // 🔹 Print grouped result
+        System.out.println("\nGrouped Bogies:");
 
-        // 🔹 After Sorting
-        System.out.println("\nAfter Sorting (By Capacity):");
-        for (PassengerBogie b : bogies) {
-            System.out.println(b);
-        }
-
-        // 🔥 UC8: Filter using Streams
-        System.out.println("\nFiltered Bogies (Capacity > 60):");
-
-        List<PassengerBogie> filtered = bogies.stream()
-                .filter(b -> b.getCapacity() > 60)   // ✅ FIXED lambda
-                .toList();
-
-        for (PassengerBogie b : filtered) {
-            System.out.println(b);
+        for (String key : grouped.keySet()) {
+            System.out.println("\n" + key + ":");
+            for (Bogie b : grouped.get(key)) {
+                System.out.println("  " + b);
+            }
         }
     }
 }
